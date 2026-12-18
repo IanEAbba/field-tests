@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paid price ledger</title>
+<title>Is this quote in the normal range?</title>
 <meta name="claude:search" content="A draft landing page where homeowners share a contractor quote for a big job such as HVAC replacement and later report the final price paid. Shows a form, a clearly marked example table of quoted versus paid prices, and the terms of the exchange.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f7f8;--surface:#fff;--ink:#17222b;--muted:#5a6875;--line:#d8dfe5;--accent:#3f4fa3;--accent-soft:#e6e9f8;--warn:#9a4a12;--warn-soft:#f6e9dc;--good:#1f6b45;--good-soft:#e2f1e8;--bad:#a3262a;--bad-soft:#f7e1e1;--display:"Fraunces",Georgia,serif;--body:"Public Sans",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11171c;--surface:#1a222a;--ink:#e7ecf0;--muted:#9babb8;--line:#2e3a45;--accent:#a3aef0;--accent-soft:#1f2545;--warn:#e6a56a;--warn-soft:#3a2a1b;--good:#7fd0a3;--good-soft:#18332a;--bad:#f09a9a;--bad-soft:#3b1f21}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#11171c;--surface:#1a222a;--ink:#e7ecf0;--muted:#9babb8;--line:#2e3a45;--accent:#a3aef0;--accent-soft:#1f2545;--warn:#e6a56a;--warn-soft:#3a2a1b;--good:#7fd0a3;--good-soft:#18332a;--bad:#f09a9a;--bad-soft:#3b1f21}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
 main{max-width:760px;margin:0 auto;padding:28px 20px 72px;display:flex;flex-direction:column;gap:28px}
 .draft{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px}
 h1{font-family:var(--display);font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
@@ -28,25 +28,29 @@ button{font:inherit;font-weight:600;padding:11px 18px;border-radius:8px;border:n
 ul{margin:0;padding-left:20px}li{margin-bottom:5px}a{color:var(--accent)}
 </style></head><body><main>
 <div class="draft">Private draft for testing demand. Names and prices are placeholders. Nothing you type here is sent or saved anywhere.</div>
-<header><h1>See what people really paid</h1>
-<p>A quote is an opening offer. Share yours and see right away how it sits against published national figures. Two weeks later, tell us what you ended up paying. As reports come in, you get a comparison with final prices from homeowners near you.</p></header>
+<header><h1>Is this quote in the normal range?</h1>
+<p>Got a quote for a big home job and no idea if it is fair? Enter the total and see right away how it sits against published national figures. No email or sign-up needed, and nothing you type is sent anywhere unless you choose to at the end.</p></header>
 <form class="card" id="f"><div class="fields">
 <label>Job<select id="job"><option value="hvac">Replace AC and furnace</option><option value="hp">Replace heat pump</option><option value="wh">Replace water heater</option><option value="roof">New roof</option></select></label>
 <label>ZIP code<input id="zip" inputmode="numeric" maxlength="5" placeholder="48103"></label>
 <label>Quoted total ($)<input id="quote" type="number" min="0" value="16800"></label>
 <label>Brand and size, if listed<input id="spec" placeholder="Carrier 3 ton, 96% furnace"></label>
 <label>What is included (equipment, labor, permit, warranty)<input id="items" placeholder="copy the main lines from the quote"></label>
-<label>Email, for one follow-up in two weeks<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-</div><label style="flex-direction:row;align-items:flex-start;gap:8px;font-weight:400"><input id="agree" type="checkbox" required style="margin-top:5px"><span>Add my quote to the area statistics without my name or address. <a href="privacy.html">Privacy</a></span></label>
-<button type="submit">Compare my quote</button></form>
+</div>
+<button type="submit">Check my quote</button></form>
 <div class="result" id="out" aria-live="polite"></div>
-<section class="card"><h2>Sample of what you get <span class="pill warn">example data</span></h2><div class="tw"><table><thead><tr><th>Job near 481xx</th><th>Quoted</th><th>Finally paid</th><th>Happy?</th></tr></thead><tbody>
+<form class="card" id="share" hidden><h2>Optional: get a local comparison later</h2>
+<p class="small">National figures are a rough yardstick. If you want a comparison with final prices near you once enough homeowners have reported, leave an email. This sends the quote details above, without your name or address. We ask you once, two weeks later, what you ended up paying.</p>
+<div class="fields"><label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label></div>
+<label style="flex-direction:row;align-items:flex-start;gap:8px;font-weight:400"><input id="agree" type="checkbox" required style="margin-top:5px"><span>Add my quote to the area statistics without my name or address. <a href="privacy.html">Privacy</a></span></label>
+<button type="submit">Send and notify me</button><p class="small" id="sharemsg" aria-live="polite"></p></form>
+<section class="card"><h2>Sample of the local comparison <span class="pill warn">example data</span></h2><div class="tw"><table><thead><tr><th>Job near 481xx</th><th>Quoted</th><th>Finally paid</th><th>Happy?</th></tr></thead><tbody>
 <tr><td>3 ton AC + 96% furnace</td><td class="n">$17,400</td><td class="n">$14,900</td><td>Yes</td></tr>
 <tr><td>3 ton AC + 80% furnace</td><td class="n">$12,100</td><td class="n">$11,600</td><td>Yes</td></tr>
 <tr><td>3.5 ton AC + 96% furnace</td><td class="n">$19,800</td><td class="n">went elsewhere, $15,200</td><td>Yes</td></tr>
 <tr><td>3 ton AC + 96% furnace</td><td class="n">$15,300</td><td class="n">$15,300</td><td>No, callbacks</td></tr></tbody></table></div>
 <p class="small muted">These four rows are made up to show the layout. The live page will show only real reports.</p></section>
-<section class="card"><h2>The deal</h2><ul><li>Free. You pay with one follow-up answer: what you paid in the end.</li><li>Early on there may be too few reports near you to compare. You will get your comparison by email when there are.</li><li>Names, addresses and phone numbers are removed from every quote before anything is stored.</li><li>We never contact your contractor.</li><li>Price reports are pooled into area statistics that may be licensed to companies. Individual quotes are not.</li></ul></section>
+<section class="card"><h2>How this works</h2><ul><li>The check above is free and runs in your browser. Nothing is sent unless you use the optional step.</li><li>If you opt in, we ask one follow-up question: what you paid in the end. Early on there may be too few reports near you, and you get your comparison by email when there are enough.</li><li>Names, addresses and phone numbers are removed from every quote before anything is stored.</li><li>We never contact your contractor.</li><li>Price reports are pooled into area statistics that may be licensed to companies. Individual quotes are not.</li></ul></section>
 </main>
 <script>
 /* Set ENDPOINT to a form backend URL that accepts JSON POST when this page is hosted for the real test. Empty = draft, nothing is sent. */
@@ -64,16 +68,18 @@ const GUIDE={hvac:{name:'HVAC replacement',lo:5000,hi:12500,avg:7500,url:'https:
  wh:{name:'water heater replacement',lo:837,hi:1675,avg:1256,url:'https://www.angi.com/articles/how-much-does-water-heater-installation-cost.htm'},
  roof:{name:'roof replacement',lo:5870,hi:13223,avg:9530,url:'https://www.angi.com/articles/how-much-does-roof-replacement-cost.htm'}};
 const $=n=>'$'+Math.round(n).toLocaleString();
-g('f').addEventListener('submit',async e=>{e.preventDefault();const o=g('out');o.textContent='';const q=+g('quote').value,job=g('job'),G=GUIDE[job.value];
- const s=await sendRow('quote',{email:g('email').value,job:job.options[job.selectedIndex].text,zip:g('zip').value,quote:g('quote').value,spec:g('spec').value,items:g('items').value});
+g('f').addEventListener('submit',e=>{e.preventDefault();const o=g('out');o.textContent='';const q=+g('quote').value,job=g('job'),G=GUIDE[job.value];
  const add=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=txt;o.appendChild(el);return el};
  add('div','big',q?$(q):'No price entered');
  if(q&&G){const where=q<G.lo?['good','Below the published national range']:q>G.hi?['warn','Above the published national range']:['good','Inside the published national range'];
   add('p','','').appendChild(Object.assign(document.createElement('span'),{className:'pill '+where[0],textContent:where[1]}));
   const p=add('p','small','Published national figures for '+G.name+': most homeowners pay '+$(G.lo)+' to '+$(G.hi)+', average '+$(G.avg)+'. Source: ');
   const a=document.createElement('a');a.href=G.url;a.textContent='Angi cost guide';p.appendChild(a);p.appendChild(document.createTextNode(', read December 2026.'));
-  add('p','small muted','This is a national figure across all home sizes, equipment grades and regions. A fair quote for a large home, premium equipment or a high cost area can sit above it. It is a rough yardstick, and the comparison with real final prices near you is what this project is collecting.')}
- add('p','small',s==='ok'?'Saved. When enough final prices near you are in, we will email your local comparison and ask you once what you ended up paying.':s==='draft'?'Draft only: nothing was sent.':'Your quote was not saved. Please try again in a minute.')});
+  add('p','small muted','This is a national figure across all home sizes, equipment grades and regions. A fair quote for a large home, premium equipment or a high cost area can sit above it. Treat it as a rough yardstick.')}
+ g('share').hidden=!q;g('sharemsg').textContent=''});
+g('share').addEventListener('submit',async e=>{e.preventDefault();const job=g('job'),m=g('sharemsg');m.textContent='Sending...';
+ const s=await sendRow('quote',{email:g('email').value,job:job.options[job.selectedIndex].text,zip:g('zip').value,quote:g('quote').value,spec:g('spec').value,items:g('items').value});
+ sayStatus(m,s,'Saved. We will email your local comparison when enough final prices near you are in.')});
 g('out').textContent='Enter a quote to see how it sits against published national figures.';
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
