@@ -2,8 +2,8 @@
 
 Three static pages. No build step.
 
-- `solar/` solar production check
-- `quotes/` paid price ledger
+- `solar/` solar production check. Expected output comes from the PVWatts v8 API with `DEMO_KEY` and a ZIP lookup from zippopotam.us. Get a free key at developer.nlr.gov and replace `DEMO_KEY` before real traffic.
+- `quotes/` paid price ledger. National ranges in `GUIDE` are copied from the linked Angi cost guides (read 2026-12-18).
 - `pollen/` backyard pollen sensor waitlist
 
 ## Go live
