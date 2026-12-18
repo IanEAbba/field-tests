@@ -72,7 +72,7 @@ async function expected(kw){
  if(/^\d{5}$/.test(zip)){try{
    const z=await fetch('https://api.zippopotam.us/us/'+zip).then(r=>{if(!r.ok)throw 0;return r.json()});
    const pl=z.places[0];
-   const u='https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&system_capacity='+encodeURIComponent(kw)+'&module_type=0&losses=14&array_type=1&tilt='+g('tilt').value+'&azimuth='+g('az').value+'&lat='+pl.latitude+'&lon='+pl.longitude;
+   const u='https://developer.nlr.gov/api/pvwatts/v8.json?api_key=gqDjDwjkw9DKT7jM8pJKnPKnzfNr9NjtHcnNgWjG&system_capacity='+encodeURIComponent(kw)+'&module_type=0&losses=14&array_type=1&tilt='+g('tilt').value+'&azimuth='+g('az').value+'&lat='+pl.latitude+'&lon='+pl.longitude;
    const j=await fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
    if(j.outputs&&j.outputs.ac_annual>0)return{annual:j.outputs.ac_annual,monthly:j.outputs.ac_monthly,src:'PVWatts model for '+pl['place name']+', '+pl['state abbreviation']};
  }catch(e){}}
