@@ -50,8 +50,9 @@ ul{margin:0;padding-left:20px}li{margin-bottom:5px}a{color:var(--accent)}
 </main>
 <script>
 /* Set ENDPOINT to a form backend URL that accepts JSON POST when this page is hosted for the real test. Empty = draft, nothing is sent. */
-const ENDPOINT='';
-async function sendRow(kind,data){if(!ENDPOINT)return 'draft';try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({kind:kind,ts:new Date().toISOString()},data))});return r.ok?'ok':'fail'}catch(e){return 'fail'}}
+const ENDPOINT='https://api.web3forms.com/submit';
+const ACCESS_KEY='439e1795-e49c-4f10-a92c-2519e24c8d32'; /* Web3Forms keys are meant to sit in page code */
+async function sendRow(kind,data){if(!ENDPOINT)return 'draft';try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({access_key:ACCESS_KEY,subject:'field-tests: '+kind,from_name:'field-tests',kind:kind,ts:new Date().toISOString()},data))});const j=await r.json().catch(()=>({}));return r.ok&&j.success!==false?'ok':'fail'}catch(e){return 'fail'}}
 function sayStatus(el,s,okText){el.textContent=s==='ok'?okText:s==='draft'?'Draft only: nothing was sent.':'That did not go through. Please try again in a minute.'}
 if(ENDPOINT)document.querySelector('.draft')?.remove();
 </script>
