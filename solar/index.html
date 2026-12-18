@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar production check</title>
+<meta name="claude:search" content="A draft web tool for homeowners with rooftop solar. Enter state, system size, install year and last year of production to see what percent of expected output the system makes, with a plain verdict. A simple calculator page with one form and a result panel.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7f8;--surface:#fff;--ink:#17222b;--muted:#5a6875;--line:#d8dfe5;--accent:#b4540a;--accent-soft:#fbeedd;--warn:#9a4a12;--warn-soft:#f6e9dc;--good:#1f6b45;--good-soft:#e2f1e8;--bad:#a3262a;--bad-soft:#f7e1e1;--display:"Fraunces",Georgia,serif;--body:"Public Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11171c;--surface:#1a222a;--ink:#e7ecf0;--muted:#9babb8;--line:#2e3a45;--accent:#f0a860;--accent-soft:#3a2a17;--warn:#e6a56a;--warn-soft:#3a2a1b;--good:#7fd0a3;--good-soft:#18332a;--bad:#f09a9a;--bad-soft:#3b1f21}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11171c;--surface:#1a222a;--ink:#e7ecf0;--muted:#9babb8;--line:#2e3a45;--accent:#f0a860;--accent-soft:#3a2a17;--warn:#e6a56a;--warn-soft:#3a2a1b;--good:#7fd0a3;--good-soft:#18332a;--bad:#f09a9a;--bad-soft:#3b1f21}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 20px 72px;display:flex;flex-direction:column;gap:28px}
+.draft{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:14px}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-size:22px;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 10px;max-width:65ch}.muted{color:var(--muted)}.small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input,select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;padding:11px 18px;border-radius:8px;border:none;background:var(--accent);color:var(--surface);cursor:pointer;align-self:flex-start}
+.result{border-radius:10px;padding:16px;background:var(--accent-soft)}
+.big{font-family:var(--display);font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{margin:0;padding-left:20px}li{margin-bottom:5px}a{color:var(--accent)}
+</style></head><body><main>
+<div class="draft">Private draft for testing demand. Names and prices are placeholders. Nothing you type here is sent or saved anywhere.</div>
+<header><h1>Is your solar producing what it should?</h1>
+<p>Your installer is gone, the app shows numbers, and nobody tells you whether they are good. Enter four things and see how your system compares with what a healthy system of the same size makes in your state.</p></header>
+<form class="card" id="f"><div class="fields">
+<label>State<select id="state"><option value="1400">AL</option><option value="900">AK</option><option value="1750">AZ</option><option value="1400">AR</option><option value="1600">CA</option><option value="1550">CO</option><option value="1250">CT</option><option value="1300">DE</option><option value="1450">FL</option><option value="1400">GA</option><option value="1500">HI</option><option value="1400">ID</option><option value="1300">IL</option><option value="1250">IN</option><option value="1300">IA</option><option value="1450">KS</option><option value="1300">KY</option><option value="1400">LA</option><option value="1250">ME</option><option value="1300">MD</option><option value="1250">MA</option><option value="1200">MI</option><option value="1300">MN</option><option value="1400">MS</option><option value="1350">MO</option><option value="1350">MT</option><option value="1400">NE</option><option value="1750">NV</option><option value="1250">NH</option><option value="1300">NJ</option><option value="1750">NM</option><option value="1200">NY</option><option value="1400">NC</option><option value="1300">ND</option><option value="1200">OH</option><option value="1500">OK</option><option value="1250">OR</option><option value="1250">PA</option><option value="1250">RI</option><option value="1400">SC</option><option value="1400">SD</option><option value="1350">TN</option><option value="1500">TX</option><option value="1600">UT</option><option value="1200">VT</option><option value="1350">VA</option><option value="1100">WA</option><option value="1200">WV</option><option value="1250">WI</option><option value="1500">WY</option></select></label>
+<label>System size (kW DC)<input id="kw" type="number" step="0.1" min="1" value="7.2"></label>
+<label>Year installed<input id="year" type="number" min="2005" max="2026" value="2021"></label>
+<label>Production, last 12 months (kWh)<input id="kwh" type="number" min="0" value="7100"></label>
+<label>Guaranteed kWh per year, if your contract has one<input id="guar" type="number" min="0" placeholder="optional"></label>
+</div><button type="submit">Check my system</button></form>
+<div class="result" id="out" aria-live="polite"></div>
+<form class="card" id="lead"><h2>Get the full report when it opens</h2><p class="small">We will email you once, when the full report for your state is ready.</p><div class="fields">
+<label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>ZIP code<input id="zip" inputmode="numeric" maxlength="5"></label>
+<label>Inverter brand<select id="brand"><option>Enphase</option><option>SolarEdge</option><option>Tesla</option><option>SMA</option><option>Other or not sure</option></select></label>
+<label>Is your installer still in business?<select id="orphan"><option>No, closed or bankrupt</option><option>Yes</option><option>Not sure</option></select></label>
+</div><label style="flex-direction:row;align-items:flex-start;gap:8px;font-weight:400"><input id="agree" type="checkbox" required style="margin-top:5px"><span>Save my numbers so my system can be compared with others, without my name or street address. <a href="privacy.html">Privacy</a></span></label>
+<button type="submit">Notify me</button><p class="small muted" id="leadmsg" aria-live="polite"></p></form>
+<section class="card"><h2>What the full report adds</h2><ul>
+<li>Month by month comparison with weather for your ZIP code, so a cloudy spring is not mistaken for a fault.</li>
+<li>How you rank against other homes nearby with the same inverter brand.</li>
+<li>If your contract promised a production level, a letter stating the shortfall in kWh and dollars.</li>
+<li>A plain list of likely causes to hand to a service technician.</li></ul>
+<p class="muted small">Planned price for the full report: $9. This draft uses a rough statewide average. The real version would use the NREL solar model for your exact location.</p></section>
+<section class="card"><h2>How your numbers are used</h2><p>Your result is compared with other systems, and your system joins that comparison without your name or street address. You can ask for removal at any time. We do not sell contact details.</p></section>
+</main>
+<script>
+/* Set ENDPOINT to a form backend URL that accepts JSON POST when this page is hosted for the real test. Empty = draft, nothing is sent. */
+const ENDPOINT='';
+async function sendRow(kind,data){if(!ENDPOINT)return 'draft';try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({kind:kind,ts:new Date().toISOString()},data))});return r.ok?'ok':'fail'}catch(e){return 'fail'}}
+function sayStatus(el,s,okText){el.textContent=s==='ok'?okText:s==='draft'?'Draft only: nothing was sent.':'That did not go through. Please try again in a minute.'}
+if(ENDPOINT)document.querySelector('.draft')?.remove();
+</script>
+<script>
+const g=i=>document.getElementById(i);
+function run(){const y=+g('state').value,kw=+g('kw').value,age=Math.max(0,2026-(+g('year').value)),kwh=+g('kwh').value,gu=+g('guar').value;
+ const o=g('out');o.textContent='';
+ if(!(kw>0)||!(kwh>=0)){o.textContent='Enter a system size and a production number.';return}
+ const exp=kw*y*Math.pow(0.995,age),r=kwh/exp*100;
+ let cls='good',msg='Healthy. Your system is in the normal range.';
+ if(r<70){cls='bad',msg='Well below normal. A string, an inverter or several panels may be offline.'}else if(r<88){cls='warn',msg='Lower than expected. Shade, dirt, a failed panel or a tilt far from ideal could explain it.'}
+ const add=(tag,cls2,txt)=>{const e=document.createElement(tag);if(cls2)e.className=cls2;e.textContent=txt;o.appendChild(e);return e};
+ add('div','big',Math.round(r)+'% of expected');
+ add('p','', '').appendChild(Object.assign(document.createElement('span'),{className:'pill '+cls,textContent:msg}));
+ add('p','small','Expected for a '+kw+' kW system of this age: about '+Math.round(exp).toLocaleString()+' kWh a year. You made '+Math.round(kwh).toLocaleString()+' kWh.');
+ if(gu>0){const d=gu-kwh;add('p','small',d>0?'Against your guarantee you are short by '+Math.round(d).toLocaleString()+' kWh this year.':'You met your contract guarantee.')}
+}
+let last={};const run0=run;
+g('f').addEventListener('submit',e=>{e.preventDefault();run()});run();
+g('lead').addEventListener('submit',async e=>{e.preventDefault();const st=g('state');const s=await sendRow('solar',{email:g('email').value,zip:g('zip').value,brand:g('brand').value,installer:g('orphan').value,state:st.options[st.selectedIndex].text,kw:g('kw').value,year:g('year').value,kwh:g('kwh').value,guarantee:g('guar').value});sayStatus(g('leadmsg'),s,'Saved. We will email you when the full report is ready.');if(s==='ok')g('lead').reset()});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body></html>
