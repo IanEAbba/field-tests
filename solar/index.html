@@ -29,12 +29,16 @@ ul{margin:0;padding-left:20px}li{margin-bottom:5px}a{color:var(--accent)}
 </style></head><body><main>
 <div class="draft">Private draft for testing demand. Names and prices are placeholders. Nothing you type here is sent or saved anywhere.</div>
 <header><h1>Is your solar producing what it should?</h1>
-<p>Your installer is gone, the app shows numbers, and nobody tells you whether they are good. Enter four things and see how your system compares with what a healthy system of the same size makes in your state.</p></header>
+<p>Your installer is gone, the app shows numbers, and nobody tells you whether they are good. Enter your ZIP code and a few facts and see how your system compares with what the national lab solar model expects for a system like yours at your location.</p>
+<p class="small"><a href="installer-closed/">Installer closed or went bankrupt? Read the short checklist.</a></p></header>
 <form class="card" id="f"><div class="fields">
-<label>State<select id="state"><option value="1400">AL</option><option value="900">AK</option><option value="1750">AZ</option><option value="1400">AR</option><option value="1600">CA</option><option value="1550">CO</option><option value="1250">CT</option><option value="1300">DE</option><option value="1450">FL</option><option value="1400">GA</option><option value="1500">HI</option><option value="1400">ID</option><option value="1300">IL</option><option value="1250">IN</option><option value="1300">IA</option><option value="1450">KS</option><option value="1300">KY</option><option value="1400">LA</option><option value="1250">ME</option><option value="1300">MD</option><option value="1250">MA</option><option value="1200">MI</option><option value="1300">MN</option><option value="1400">MS</option><option value="1350">MO</option><option value="1350">MT</option><option value="1400">NE</option><option value="1750">NV</option><option value="1250">NH</option><option value="1300">NJ</option><option value="1750">NM</option><option value="1200">NY</option><option value="1400">NC</option><option value="1300">ND</option><option value="1200">OH</option><option value="1500">OK</option><option value="1250">OR</option><option value="1250">PA</option><option value="1250">RI</option><option value="1400">SC</option><option value="1400">SD</option><option value="1350">TN</option><option value="1500">TX</option><option value="1600">UT</option><option value="1200">VT</option><option value="1350">VA</option><option value="1100">WA</option><option value="1200">WV</option><option value="1250">WI</option><option value="1500">WY</option></select></label>
+<label>ZIP code<input id="zip0" inputmode="numeric" maxlength="5" placeholder="48103"></label>
+<label>State (used only if the ZIP lookup fails)<select id="state"><option value="1400">AL</option><option value="900">AK</option><option value="1750">AZ</option><option value="1400">AR</option><option value="1600">CA</option><option value="1550">CO</option><option value="1250">CT</option><option value="1300">DE</option><option value="1450">FL</option><option value="1400">GA</option><option value="1500">HI</option><option value="1400">ID</option><option value="1300">IL</option><option value="1250">IN</option><option value="1300">IA</option><option value="1450">KS</option><option value="1300">KY</option><option value="1400">LA</option><option value="1250">ME</option><option value="1300">MD</option><option value="1250">MA</option><option value="1200">MI</option><option value="1300">MN</option><option value="1400">MS</option><option value="1350">MO</option><option value="1350">MT</option><option value="1400">NE</option><option value="1750">NV</option><option value="1250">NH</option><option value="1300">NJ</option><option value="1750">NM</option><option value="1200">NY</option><option value="1400">NC</option><option value="1300">ND</option><option value="1200">OH</option><option value="1500">OK</option><option value="1250">OR</option><option value="1250">PA</option><option value="1250">RI</option><option value="1400">SC</option><option value="1400">SD</option><option value="1350">TN</option><option value="1500">TX</option><option value="1600">UT</option><option value="1200">VT</option><option value="1350">VA</option><option value="1100">WA</option><option value="1200">WV</option><option value="1250">WI</option><option value="1500">WY</option></select></label>
 <label>System size (kW DC)<input id="kw" type="number" step="0.1" min="1" value="7.2"></label>
 <label>Year installed<input id="year" type="number" min="2005" max="2026" value="2021"></label>
 <label>Production, last 12 months (kWh)<input id="kwh" type="number" min="0" value="7100"></label>
+<label>Panels face<select id="az"><option value="180">South</option><option value="135">Southeast</option><option value="225">Southwest</option><option value="90">East</option><option value="270">West</option><option value="0">North</option></select></label>
+<label>Roof pitch<select id="tilt"><option value="10">Low</option><option value="20" selected>Medium</option><option value="35">Steep</option></select></label>
 <label>Guaranteed kWh per year, if your contract has one<input id="guar" type="number" min="0" placeholder="optional"></label>
 </div><button type="submit">Check my system</button></form>
 <div class="result" id="out" aria-live="polite"></div>
@@ -46,11 +50,11 @@ ul{margin:0;padding-left:20px}li{margin-bottom:5px}a{color:var(--accent)}
 </div><label style="flex-direction:row;align-items:flex-start;gap:8px;font-weight:400"><input id="agree" type="checkbox" required style="margin-top:5px"><span>Save my numbers so my system can be compared with others, without my name or street address. <a href="privacy.html">Privacy</a></span></label>
 <button type="submit">Notify me</button><p class="small muted" id="leadmsg" aria-live="polite"></p></form>
 <section class="card"><h2>What the full report adds</h2><ul>
-<li>Month by month comparison with weather for your ZIP code, so a cloudy spring is not mistaken for a fault.</li>
+<li>Comparison against the actual weather of the last 12 months, so a cloudy spring is not mistaken for a fault.</li>
 <li>How you rank against other homes nearby with the same inverter brand.</li>
 <li>If your contract promised a production level, a letter stating the shortfall in kWh and dollars.</li>
 <li>A plain list of likely causes to hand to a service technician.</li></ul>
-<p class="muted small">Planned price for the full report: $9. This draft uses a rough statewide average. The real version would use the NREL solar model for your exact location.</p></section>
+<p class="muted small">The expected figure comes from <a href="https://pvwatts.nlr.gov/">PVWatts</a>, the public solar model from the U.S. National Laboratory of the Rockies (formerly NREL), with its default 14% system losses and 0.5% a year for aging. It does not know about shade on your roof. Planned price for the full report: $9.</p></section>
 <section class="card"><h2>How your numbers are used</h2><p>Your result is compared with other systems, and your system joins that comparison without your name or street address. You can ask for removal at any time. We do not sell contact details.</p></section>
 </main>
 <script>
@@ -63,21 +67,36 @@ if(ENDPOINT)document.querySelector('.draft')?.remove();
 </script>
 <script>
 const g=i=>document.getElementById(i);
-function run(){const y=+g('state').value,kw=+g('kw').value,age=Math.max(0,2026-(+g('year').value)),kwh=+g('kwh').value,gu=+g('guar').value;
+let lastExp=null;
+async function expected(kw){
+ const zip=g('zip0').value.trim();
+ if(/^\d{5}$/.test(zip)){try{
+   const z=await fetch('https://api.zippopotam.us/us/'+zip).then(r=>{if(!r.ok)throw 0;return r.json()});
+   const pl=z.places[0];
+   const u='https://developer.nlr.gov/api/pvwatts/v8.json?api_key=gqDjDwjkw9DKT7jM8pJKnPKnzfNr9NjtHcnNgWjG&system_capacity='+encodeURIComponent(kw)+'&module_type=0&losses=14&array_type=1&tilt='+g('tilt').value+'&azimuth='+g('az').value+'&lat='+pl.latitude+'&lon='+pl.longitude;
+   const j=await fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+   if(j.outputs&&j.outputs.ac_annual>0)return{annual:j.outputs.ac_annual,monthly:j.outputs.ac_monthly,src:'PVWatts model for '+pl['place name']+', '+pl['state abbreviation']};
+ }catch(e){}}
+ return{annual:kw*(+g('state').value),monthly:null,src:/^\d{5}$/.test(zip)?'rough statewide average, because the location lookup did not answer':'rough statewide average. Enter a ZIP code for a figure specific to your location'};
+}
+async function run(){const kw=+g('kw').value,age=Math.max(0,2026-(+g('year').value)),kwh=+g('kwh').value,gu=+g('guar').value;
  const o=g('out');o.textContent='';
  if(!(kw>0)||!(kwh>=0)){o.textContent='Enter a system size and a production number.';return}
- const exp=kw*y*Math.pow(0.995,age),r=kwh/exp*100;
+ o.textContent='Calculating…';
+ const e=await expected(kw),f=Math.pow(0.995,age),exp=e.annual*f,r=kwh/exp*100;lastExp={expected:Math.round(exp),source:e.src};
+ o.textContent='';
  let cls='good',msg='Healthy. Your system is in the normal range.';
- if(r<70){cls='bad',msg='Well below normal. A string, an inverter or several panels may be offline.'}else if(r<88){cls='warn',msg='Lower than expected. Shade, dirt, a failed panel or a tilt far from ideal could explain it.'}
- const add=(tag,cls2,txt)=>{const e=document.createElement(tag);if(cls2)e.className=cls2;e.textContent=txt;o.appendChild(e);return e};
+ if(r<70){cls='bad',msg='Well below normal. A string, an inverter or several panels may be offline.'}else if(r<88){cls='warn',msg='Lower than expected. Shade, dirt, a failed panel or a different roof angle could explain it.'}
+ const add=(tag,cls2,txt)=>{const el=document.createElement(tag);if(cls2)el.className=cls2;el.textContent=txt;o.appendChild(el);return el};
  add('div','big',Math.round(r)+'% of expected');
  add('p','', '').appendChild(Object.assign(document.createElement('span'),{className:'pill '+cls,textContent:msg}));
- add('p','small','Expected for a '+kw+' kW system of this age: about '+Math.round(exp).toLocaleString()+' kWh a year. You made '+Math.round(kwh).toLocaleString()+' kWh.');
+ add('p','small','Expected for a '+kw+' kW system of this age: about '+Math.round(exp).toLocaleString()+' kWh a year. You made '+Math.round(kwh).toLocaleString()+' kWh. Source: '+e.src+'.');
+ if(e.monthly){const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const w=document.createElement('div');w.className='tw';const t=document.createElement('table');const h=t.insertRow(),v=t.insertRow();names.forEach((n,i)=>{h.insertCell().textContent=n;const c=v.insertCell();c.className='n';c.textContent=Math.round(e.monthly[i]*f)});w.appendChild(t);add('p','small','Expected kWh by month, to compare with your app:');o.appendChild(w)}
  if(gu>0){const d=gu-kwh;add('p','small',d>0?'Against your guarantee you are short by '+Math.round(d).toLocaleString()+' kWh this year.':'You met your contract guarantee.')}
 }
 let last={};const run0=run;
 g('f').addEventListener('submit',e=>{e.preventDefault();run()});run();
-g('lead').addEventListener('submit',async e=>{e.preventDefault();const st=g('state');const s=await sendRow('solar',{email:g('email').value,zip:g('zip').value,brand:g('brand').value,installer:g('orphan').value,state:st.options[st.selectedIndex].text,kw:g('kw').value,year:g('year').value,kwh:g('kwh').value,guarantee:g('guar').value});sayStatus(g('leadmsg'),s,'Saved. We will email you when the full report is ready.');if(s==='ok')g('lead').reset()});
+g('lead').addEventListener('submit',async e=>{e.preventDefault();const st=g('state');const s=await sendRow('solar',{email:g('email').value,zip:g('zip').value||g('zip0').value,az:g('az').value,tilt:g('tilt').value,expected:lastExp&&lastExp.expected,expected_source:lastExp&&lastExp.source,brand:g('brand').value,installer:g('orphan').value,state:st.options[st.selectedIndex].text,kw:g('kw').value,year:g('year').value,kwh:g('kwh').value,guarantee:g('guar').value});sayStatus(g('leadmsg'),s,'Saved. We will email you when the full report is ready.');if(s==='ok')g('lead').reset()});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
